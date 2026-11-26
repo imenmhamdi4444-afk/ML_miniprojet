@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+scikit-learn
+pandas
+joblib
+pytesseract
+pillow
+httpx
+pytest
+groq
+jiwer
+# Optionnel : Whisper local (gros téléchargement, nécessite ffmpeg)
+# openai-whisper

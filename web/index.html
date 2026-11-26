@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Sentiment Analyzer — Classifieur multi-source</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%234361ee%27/%3E%3Ccircle cx=%2711%27 cy=%2716%27 r=%272%27 fill=%27white%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%272%27 fill=%27white%27/%3E%3Ccircle cx=%2721%27 cy=%2716%27 r=%272%27 fill=%27white%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script>
+    /* Applique le thème avant le premier affichage (évite le flash blanc). */
+    (function () {
+      var theme = "light";
+      try { theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch (e) {}
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <script type="module" src="/static/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="brand">
+        <span class="brand__logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>
+        </span>
+        <div>
+          <h1 class="brand__title">Sentiment Analyzer</h1>
+          <p class="brand__tagline">Texte &middot; Image (OCR) &middot; Audio (Whisper)</p>
+        </div>
+      </div>
+      <nav class="site-header__nav" aria-label="Navigation principale">
+        <span class="status" id="status" data-state="pending" role="status">
+          <span class="status__dot" aria-hidden="true"></span><span id="status-label">Connexion…</span>
+        </span>
+        <a class="btn btn--ghost btn--sm" href="/docs" target="_blank" rel="noopener">API Docs</a>
+        <button class="btn btn--ghost btn--sm btn--icon" id="theme-toggle" type="button" aria-label="Changer de thème" title="Changer de thème">
+          <span aria-hidden="true" id="theme-icon">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container layout">
+    <!-- ============ ENTRÉE ============ -->
+    <section class="card input-card" aria-labelledby="input-title">
+      <div class="card__head">
+        <h2 id="input-title" class="card__title">Source de l'avis</h2>
+        <p class="card__sub">Choisissez le format de l'avis client à analyser.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Type de source">
+        <button class="tabs__tab" role="tab" id="tab-texte" aria-controls="panel-texte" aria-selected="true"  tabindex="0"  data-tab="texte">Texte</button>
+        <button class="tabs__tab" role="tab" id="tab-image" aria-controls="panel-image" aria-selected="false" tabindex="-1" data-tab="image">Image</button>
+        <button class="tabs__tab" role="tab" id="tab-audio" aria-controls="panel-audio" aria-selected="false" tabindex="-1" data-tab="audio">Audio</button>
+      </div>
+
+      <!-- Texte -->
+      <div class="tabpanel" role="tabpanel" id="panel-texte" aria-labelledby="tab-texte">
+        <label class="field__label" for="text-input">Avis client</label>
+        <textarea class="textarea" id="text-input" rows="6" maxlength="5000" placeholder="Ex. : Livraison rapide et produit conforme, je recommande !"></textarea>
+        <div class="field__foot">
+          <span class="hint">Astuce : <kbd>Ctrl</kbd> + <kbd>Entrée</kbd> pour analyser</span>
+          <span class="hint"><span id="text-count">0</span> / 5000</span>
+        </div>
+        <div class="examples" aria-label="Exemples">
+          <span class="hint">Exemples :</span>
+          <button class="chip" type="button" data-example="Produit conforme à la description, livraison super rapide, je recommande vivement !">Positif</button>
+          <button class="chip" type="button" data-example="Article reçu cassé et le service client ne répond pas depuis une semaine. Très déçu.">Négatif</button>
+          <button class="chip" type="button" data-example="Le colis est arrivé dans les délais annoncés. L'emballage est standard.">Neutre</button>
+        </div>
+        <div class="actions">
+          <button class="btn btn--primary" id="submit-texte" type="button">Analyser le texte</button>
+          <button class="btn btn--ghost" id="clear-texte" type="button">Effacer</button>
+        </div>
+      </div>
+
+      <!-- Image -->
+      <div class="tabpanel" role="tabpanel" id="panel-image" aria-labelledby="tab-image" hidden>
+        <div class="dropzone" id="drop-image" tabindex="0" role="button" aria-label="Choisir une image">
+          <input type="file" id="file-image" accept="image/png,image/jpeg,image/webp,image/bmp" hidden>
+          <div class="dropzone__icon" aria-hidden="true">🖼️</div>
+          <p class="dropzone__title"><strong>Glissez une capture d'écran</strong> ou cliquez pour parcourir</p>
+          <p class="hint">PNG, JPG, WEBP, BMP &middot; 5&nbsp;Mo maximum</p>
+        </div>
+        <div class="file-preview" id="preview-image" hidden></div>
+        <div class="actions">
+          <button class="btn btn--primary" id="submit-image" type="button" disabled>Analyser l'image</button>
+          <button class="btn btn--ghost" id="clear-image" type="button" disabled>Retirer</button>
+        </div>
+      </div>
+
+      <!-- Audio -->
+      <div class="tabpanel" role="tabpanel" id="panel-audio" aria-labelledby="tab-audio" hidden>
+        <div class="dropzone" id="drop-audio" tabindex="0" role="button" aria-label="Choisir un fichier audio">
+          <input type="file" id="file-audio" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac,.webm" hidden>
+          <div class="dropzone__icon" aria-hidden="true">🎧</div>
+          <p class="dropzone__title"><strong>Glissez un message vocal</strong> ou cliquez pour parcourir</p>
+          <p class="hint">MP3, WAV, OGG, M4A, FLAC &middot; 15&nbsp;Mo maximum</p>
+        </div>
+        <div class="recorder">
+          <button class="btn btn--record" id="record-btn" type="button" aria-pressed="false">
+            <span class="btn__dot" aria-hidden="true"></span><span id="record-label">Enregistrer au micro</span>
+          </button>
+          <span class="hint" id="record-timer" aria-live="off"></span>
+        </div>
+        <div class="file-preview" id="preview-audio" hidden></div>
+        <div class="actions">
+          <button class="btn btn--primary" id="submit-audio" type="button" disabled>Analyser l'audio</button>
+          <button class="btn btn--ghost" id="clear-audio" type="button" disabled>Retirer</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RÉSULTAT ============ -->
+    <section class="card result-card" aria-labelledby="result-title">
+      <div class="card__head">
+        <h2 id="result-title" class="card__title">Résultat</h2>
+        <p class="card__sub">Sentiment prédit et niveau de confiance.</p>
+      </div>
+      <div id="result" aria-live="polite" aria-busy="false"></div>
+    </section>
+
+    <!-- ============ HISTORIQUE ============ -->
+    <section class="card history-card" aria-labelledby="history-title">
+      <div class="card__head card__head--row">
+        <div>
+          <h2 id="history-title" class="card__title">Historique de la session</h2>
+          <p class="card__sub">Les 20 dernières analyses.</p>
+        </div>
+        <div class="actions actions--inline">
+          <button class="btn btn--ghost btn--sm" id="export-csv" type="button" disabled>Exporter CSV</button>
+          <button class="btn btn--ghost btn--sm" id="clear-history" type="button" disabled>Vider</button>
+        </div>
+      </div>
+
+      <div class="stats" id="stats" aria-label="Statistiques de la session">
+        <div class="stat stat--positif"><span class="stat__value" id="stat-positif">0</span><span class="stat__label">Positifs</span></div>
+        <div class="stat stat--neutre"><span class="stat__value" id="stat-neutre">0</span><span class="stat__label">Neutres</span></div>
+        <div class="stat stat--negatif"><span class="stat__value" id="stat-negatif">0</span><span class="stat__label">Négatifs</span></div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table" id="history-table" hidden>
+          <thead><tr><th>Heure</th><th>Source</th><th>Sentiment</th><th>Confiance</th><th>Texte</th></tr></thead>
+          <tbody id="history-body"></tbody>
+        </table>
+        <p class="empty" id="history-empty">Aucune analyse pour le moment.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Mini-projet ML Appliqué 2026 &middot; FastAPI + scikit-learn + Tesseract + Whisper</div>
+  </footer>
+
+  <div class="toasts" id="toasts" role="region" aria-label="Notifications"></div>
+</body>
+</html>

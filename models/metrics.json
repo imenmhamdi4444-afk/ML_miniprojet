@@ -1,0 +1,30 @@
+{
+  "labels": [
+    "negatif",
+    "neutre",
+    "positif"
+  ],
+  "extra_corpus": true,
+  "holdout": {
+    "textes.csv": {
+      "accuracy": 0.875,
+      "macro_f1": 0.8740740740740741,
+      "n": 24
+    },
+    "images.csv (texte OCR de référence)": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "n": 9
+    },
+    "audios.csv (transcription de référence)": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "n": 9
+    }
+  },
+  "cv": {
+    "accuracy": 0.7894736842105263,
+    "macro_f1": 0.790463404387455,
+    "n": 114
+  }
+}

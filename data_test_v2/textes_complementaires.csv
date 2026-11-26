@@ -1,0 +1,91 @@
+id,texte,sentiment_ref
+C001,"Très bon produit, il fait exactement ce que j'attendais, je suis ravi.",positif
+C002,"Livraison rapide et colis parfaitement protégé, merci beaucoup !",positif
+C003,"Qualité au top, je rachèterai sans hésiter chez ce vendeur.",positif
+C004,"Super achat, le rapport qualité-prix est excellent.",positif
+C005,"Je suis enchanté par cette commande, tout est parfait.",positif
+C006,"Service client très réactif et agréable, problème réglé en un jour.",positif
+C007,"Magnifique article, encore plus beau que sur les photos, bravo !",positif
+C008,"Je recommande vivement cette boutique, sérieuse et efficace.",positif
+C009,"Produit solide, bien fini, je suis vraiment content de mon achat.",positif
+C010,"Expédition ultra rapide, reçu en 48h, emballage soigné, je suis très satisfait.",positif
+C011,"Excellent produit, fonctionne à merveille depuis un mois, rien à redire.",positif
+C012,Un grand merci pour la gentillesse du vendeur et la qualité de l'article.,positif
+C013,"Une très belle surprise, la qualité dépasse mes attentes, cinq étoiles.",positif
+C014,"Installation facile, résultat impeccable, je suis aux anges.",positif
+C015,"Parfait en tous points, livraison dans les délais et produit conforme, je recommande.",positif
+C016,"J'adore ce produit, il est pratique, élégant et robuste.",positif
+C017,"Commande reçue très vite, l'article est superbe, merci à toute l'équipe.",positif
+C018,"Vendeur au top, très professionnel et à l'écoute, je suis ravie.",positif
+C019,"Le meilleur achat de l'année, performances remarquables et prix imbattable.",positif
+C020,"Quelle belle qualité, je suis conquis, je commanderai à nouveau.",positif
+C021,"Remboursement rapide et SAV exemplaire, très bonne expérience.",positif
+C022,"Article de grande qualité, finition irréprochable, un vrai plaisir.",positif
+C023,"Tout s'est passé à merveille, livraison express et produit génial.",positif
+C024,"Je suis très heureux de cet achat, il fonctionne parfaitement et il est magnifique.",positif
+C025,"Fantastique ! Rapide, soigné, efficace, je n'ai que des compliments à faire.",positif
+C026,"Excellente boutique, prix honnêtes et produits de qualité, merci !",positif
+C027,"Produit conforme et même mieux, je suis agréablement surpris, bravo.",positif
+C028,"Équipe sympathique et réactive, colis impeccable, satisfaction totale.",positif
+C029,"Très contente de mon colis, bien emballé, arrivé en avance, produit excellent.",positif
+C030,"Un achat réussi, la batterie tient longtemps et l'écran est superbe.",positif
+C031,"Produit de très mauvaise qualité, il est tombé en panne au bout de trois jours.",negatif
+C032,"Je suis très déçu, l'article ne correspond pas du tout à la description.",negatif
+C033,"Livraison catastrophique, colis arrivé abîmé et en retard.",negatif
+C034,"Service client injoignable, personne ne répond à mes messages, inadmissible.",negatif
+C035,"Une vraie arnaque, je ne recommande surtout pas ce vendeur.",negatif
+C036,"Article défectueux dès la réception et remboursement refusé, scandaleux.",negatif
+C037,"Très mécontent, le produit est cassé et le vendeur ignore mes réclamations.",negatif
+C038,"Qualité horrible, ça s'est cassé à la première utilisation, une honte.",negatif
+C039,"Commande jamais reçue après un mois d'attente, je demande le remboursement.",negatif
+C040,"Le colis est arrivé ouvert et il manque un article, très mauvaise expérience.",negatif
+C041,"Ne fonctionne pas, impossible de l'allumer, je suis furieux.",negatif
+C042,"Emballage écrasé, produit rayé, retour compliqué, vraiment décevant.",negatif
+C043,"Fuyez cette boutique, aucune réponse, aucun remboursement, du vol.",negatif
+C044,"La taille ne correspond pas et le retour est payant, très mauvaise surprise.",negatif
+C045,"Produit nul, il ne marche pas et le SAV ne répond jamais.",negatif
+C046,"Facturation erronée, j'ai été débité deux fois et personne ne m'aide.",negatif
+C047,"Je regrette cet achat, matériel fragile et très mal conçu.",negatif
+C048,"Livraison interminable, trois semaines de retard sans aucune explication, je suis agacé.",negatif
+C049,"Mauvais rapport qualité-prix, l'article est en plastique cheap et tout est cassé.",negatif
+C050,"Complètement déçue, la couleur est différente de la photo et la qualité est médiocre.",negatif
+C051,"Colis perdu par le transporteur et vendeur désagréable, expérience déplorable.",negatif
+C052,"Le produit a pris feu, dangereux, je n'achèterai plus jamais ici.",negatif
+C053,"Aucun suivi, aucune assistance, impossible d'obtenir un échange, quelle déception.",negatif
+C054,"Article reçu sale et usagé alors que je l'avais payé neuf, inacceptable.",negatif
+C055,"Batterie inutilisable, elle se vide en une heure, c'est une catastrophe.",negatif
+C056,"Application bloquée, erreur au paiement, impossible de passer commande, très frustrant.",negatif
+C057,"Pièce manquante, notice illisible, montage impossible, produit à éviter.",negatif
+C058,"Je suis très insatisfait, le vendeur est malhonnête et le produit défectueux.",negatif
+C059,"Remboursement toujours en attente, service client lamentable et lent.",negatif
+C060,"Ça ne vaut rien, déçu et énervé, je déconseille fortement.",negatif
+C061,"Commande reçue aujourd'hui, le colis contient bien un article.",neutre
+C062,Le produit est de couleur noire et mesure environ trente centimètres.,neutre
+C063,Livraison effectuée mardi à l'adresse indiquée lors de la commande.,neutre
+C064,Article conforme à la fiche technique du site.,neutre
+C065,Le colis a été déposé dans la boîte aux lettres.,neutre
+C066,"Produit dans la moyenne, ni bon ni mauvais, il fait son travail.",neutre
+C067,"J'ai reçu la commande, l'emballage est en carton standard.",neutre
+C068,Le délai de livraison était de cinq jours ouvrés comme annoncé.,neutre
+C069,"Utilisation normale, rien de spécial à dire sur ce produit.",neutre
+C070,La notice est fournie en français et en anglais.,neutre
+C071,"Commande passée dimanche, expédiée lundi, réceptionnée jeudi.",neutre
+C072,L'article livré correspond à la référence commandée.,neutre
+C073,Le produit est vendu avec un câble et un adaptateur secteur.,neutre
+C074,Le colis a été remis au gardien de l'immeuble.,neutre
+C075,"Correct, sans plus, le produit répond au besoin de base.",neutre
+C076,Je confirme la réception de ma commande ce matin.,neutre
+C077,"Taille standard, matière classique, aucun commentaire particulier.",neutre
+C078,Le retrait en magasin s'est fait comme prévu au guichet.,neutre
+C079,"Avis neutre : produit moyen, prix moyen, qualité moyenne.",neutre
+C080,Le numéro de suivi a été envoyé par e-mail après l'expédition.,neutre
+C081,"Poids du colis : deux kilos, dimensions habituelles pour ce type d'article.",neutre
+C082,"Commande réceptionnée en point relais, retirée vendredi après-midi.",neutre
+C083,L'article fonctionne selon les indications du fabricant.,neutre
+C084,Le paquet contenait le produit et une facture papier.,neutre
+C085,"Statut de la commande : livrée, aucun incident à signaler.",neutre
+C086,Le modèle reçu est identique à celui présenté dans le catalogue.,neutre
+C087,"Produit acceptable pour le prix, il remplit sa fonction, rien d'exceptionnel.",neutre
+C088,"La livraison a eu lieu en fin de journée, le carton était intact.",neutre
+C089,J'ai reçu une confirmation par e-mail avec le détail de la commande.,neutre
+C090,"Installation réalisée en suivant la notice, fonctionnement normal.",neutre
